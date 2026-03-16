@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<title>Veille Technologique - Moyen de paiement</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>Moyens de Paiement dans le Developpement Web & Mobile</h1>
+<p></p>
+</header>
+
+<nav>
+<ul>
+<!-- <li><a href="#intro">Introduction</a></li> >
+<li><a href="#definition">Définition</a></li>
+<li><a href="#types">Composants</a></li>
+<li><a href="#fonctionnalites">Fonctionnalités</a></li>
+<li><a href="#technologies">Technologies</a></li>
+<li><a href="#applications">Applications</a></li>
+<li><a href="#avantages">Avantages</a></li>
+<li><a href="#limites">Limites</a></li-->
+</ul>
+</nav>
+
+<section id="intro">
+<h2>Introduction</h2>
+
+<p>Un moyen de paiement est un outil ou dispositif permettant de transférer de l'argent d'un payeur à un bénéficiaire pour régler une transaction.
+Un moyen de paiement désigne tout instrument ou support qui permet d'utiliser de la monnaie pour effectuer une dépense ou une transaction, que ce soit en espèces ou via un compte bancaire. Il peut être physique (billets, pièces, chèques) ou dématérialisé (cartes bancaires, virements, prélèvements, porte-monnaie électronique) et sert à régler des biens, des services ou des dettes de manière sécurisée et reconnue légalement.
+
+</p>
+
+<p>
+ <strong></strong> 
+
+</p>
+
+</section>
+
+<section id="definition">
+
+<h2>Les grandes categories de moyens de paiements </h2>
+
+<p>Cartes bancaires
+Les cartes bancaires (Visa, Mastercard, American Express, CB en France) restent le mode de paiement le plus repandu dans le e-commerce mondial. Elles sont integrees via des gateways de paiement qui gerent la tokenisation, la communication avec les reseaux carta, et la gestion des autorisations. Le marchand ne manipule jamais directement les donnees sensibles de la carte : tout transite par les elements securises fournis par le processeur (Stripe Elements, Braintree Hosted Fields...).
+
+Les fonctionnalites cles offertes par les cartes incluent le paiement unique, le paiement recurrent (abonnements), la pre-autorisation (pre-auth puis capture), le remboursement partiel ou total, la gestion des chargebacks et la detection de fraude en temps reel via 3D Secure 2.
+
+<p>Wallets numeriques</p>
+Les wallets mobiles (Apple Pay, Google Pay, Samsung Pay, PayPal Wallet) representent la categorie a la plus forte croissance. Ils s'appuient sur la technologie NFC pour les paiements physiques et sur les APIs navigateur (Payment Request API) pour le web. L'authentification se fait par biometrie (Face ID, Touch ID, empreinte digitale), ce qui eliminement le risque de vol de mot de passe.
+
+Du point de vue technique, le marchand ne recoit jamais le numero de carte reel : un token cryptographique unique est genere pour chaque transaction, rendu invalide apres usage. C'est ce qu'on appelle la tokenisation reseau (network tokenisation, standard EMVCo).
+
+<p>Paiement Open Banking / A2A</p>
+Le paiement de compte a compte (Account-to-Account, A2A) permet d'initier un virement directement depuis le compte bancaire du client sans passer par le reseau Visa/Mastercard. En Europe, la directive PSD2 a rendu obligatoire l'ouverture des APIs bancaires aux Prestataires de Services de Paiement Tiers (PSP Tiers). Cela a permis l'emergence de solutions comme Pix au Bresil, UPI en Inde, et les virements SEPA instantanes en Europe.
+
+L'avantage majeur est l'elimination des frais d'interchange lies aux reseaux carte. L'inconvenient principal est la couverture encore incomplete selon les pays et les banques, ainsi que l'experience utilisateur parfois moins fluide qu'un wallet.
+
+<p>BNPL - Paiement fractionne</p>
+Le Buy Now Pay Later (BNPL) permet au consommateur de payer en plusieurs versements sans frais immediats (parfois sans interet selon les offres). Klarna, Afterpay, Affirm et Alma sont les acteurs majeurs. L'integration se fait via un SDK JavaScript ou un widget a inserer dans le tunnel de paiement. Le marchand est paye immediatement et integralements, le risque de credit etant porte par le fournisseur BNPL.
+
+<p>Cryptomonnaies</p>
+Le paiement en cryptomonnaies (Bitcoin, Ethereum, stablecoins USDC/USDT) est desormais integrable dans les applications via des solutions comme Coinbase Commerce, BitPay ou directement via Braintree. La principale problematique reste la volatilite pour les monnaies non-stables, et la complexite reglementaire variable selon les pays.
+
+<p>Paiements embarques (Embedded Payments)</p>
+Les paiements embarques designent l'integration de fonctionnalites financieres dans des applications non-financieres : paiement dans une app de livraison, dans une plateforme SaaS, dans un jeu video. Stripe Connect et Adyen for Platforms sont les references pour les marketplaces et plateformes multi-vendeurs. Ce modele permet une experience fluide ou l'utilisateur ne quitte jamais l'application.
+
+ 
+
+
+</p>
+
+<p>
+
+</p>
+
+</section>
+
+<section id="types">
+
+<h2>Les gateways de paiement et SDKs pour developpeurs</h2>
+<p>
+ <p>Stripe </p>
+Stripe est la reference absolue pour les developpeurs. Son API REST est consideree comme l'une des mieux documentees du secteur. Elle supporte plus de 135 devises, 40+ methodes de paiement, et des SDKs officiels pour Node.js, Python, Ruby, PHP, Java, Go, .NET, React, iOS (Swift) et Android.
+
+ <p>Composants techniques de Stripe</p>
+<p> •	Stripe Elements : composants UI securises (iframe) pour la saisie des donnees carte, scope PCI SAQ-A </p>
+<p> •	Stripe Checkout : page de paiement hebergee, zero code frontend </p>
+<p> •	Payment Intents API : workflow en deux etapes (creation + confirmation) pour gerer 3DS2 et SCA </p>
+<p> •	Stripe Connect : pour les marketplaces et plateformes multi-vendeurs, gestion des splits et onboarding </p>
+<p> •	Stripe Billing : gestion des abonnements, metering, essais gratuits, codes promo </p>
+<p> •	Stripe Radar : detection de fraude basee sur le machine learning, regles personnalisables </p>
+<p> •	Webhooks : notifications asynchrones via HTTPS pour les evenements (payment_intent.succeeded, etc.) </p>
+ 
+</p>
+
+<h3></h3>
+<p>
+</p>
+
+<h3></h3>
+<p>
+
+</p>
+
+<h3></h3>
+<p>
+
+</p>
+
+</section>
+
+<section id="fonctionnalites">
+
+<h2>Technologies fondamentales</h2>
+<p>Les protocoles et standards essentiels </p>
+<p>La Payment Request API (W3C) est un standard integre dans les navigateurs modernes (Chrome, Safari, Edge) qui permet de declencher Apple Pay ou Google Pay directement sans SDK tiers. Elle elimine les redirections et garantit zero manipulation de donnees carte cote developpeur. Un fallback est cependant necessaire pour les navigateurs non compatibles.
+
+Le NFC (ISO 14443) est la technologie de communication sans fil a moins de 4 cm utilisee pour les paiements par tap. iOS s'appuie sur PassKit, Android sur HCE (Host Card Emulation). Depuis 2024, Apple a ouvert l'acces NFC aux developpeurs tiers via Core NFC APIs.
+
+La tokenisation remplace le numero de carte (PAN) par un token non-exploitable. Il existe deux niveaux : la tokenisation gateway (liee au vault du processeur) et la tokenisation reseau EMVCo (liee au device, regeneree a chaque transaction). Cette derniere ameliore le taux d'autorisation car la banque identifie le device comme connu et de confiance.
+
+3D Secure 2 (3DS2) est le protocole SCA mandate par PSD2. Il introduit un flux frictionless pour les transactions a faible risque et un flux challenge (OTP/biometrie) pour les risques eleves. Exemptions possibles : montant < 30 EUR, paiements recurrents, marchands en liste blanche, TRA < 500 EUR. Si 3DS reussi, le chargeback est supporte par la banque emettrice et non le marchand.
+
+L'Open Banking (PSD2) oblige les banques a ouvrir leurs APIs aux prestataires tiers. Les PISP initient des paiements A2A directement depuis le compte client (zero frais reseau carte), les AISP agregent les donnees de comptes. L'authentification repose sur OAuth 2.0 / OpenID Connect.
+
+ISO 20022 est le nouveau standard de messagerie financiere qui remplace SWIFT MT avec des donnees riches en XML/JSON. Migration obligatoire chez SWIFT en novembre 2025 et FedWire en mars 2025. Meilleure reconciliation et detection de fraude amelioree.
+
+</p>
+<p>Stack technique par plateforme</p>
+<p>Sur le web (JS/TS) : SDK @stripe/stripe-js, Payment Request API pour les wallets, stockage token cote Gateway Vault, auth forte via 3DS2 redirect, conformite PCI SAQ-A avec hosted fields. </p>
+
+<p>Sur iOS : StripeSDK en Swift, PassKit pour Apple Pay, stockage dans le Keychain, authentification via Face ID / Touch ID (LocalAuthentication framework), SAQ-A par defaut. Achats in-app via StoreKit 2.</p>
+
+<p>Sur Android : stripe-android, Google Pay API, stockage via Keystore + EncryptedSharedPreferences, authentification via BiometricPrompt API, SAQ-A par defaut. Achats in-app via Google Play Billing Library v6.</p>
+</p>
+<ul>
+<!--li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li-->
+</ul>
+</section>
+<section id="technologies">
+<h2>Securite et conformite</h2>
+<p>PCI DSS v4.0 </p>
+Le niveau SAQ-A s'applique quand tous les formulaires de saisie sont heberges par le gateway (Stripe Elements, Hosted Fields). Seul un questionnaire auto-simplifie est requis. C'est le niveau cible pour tout developpeur. Le SAQ-A-EP concerne les marchands ayant un script JS tiers sur leur page de paiement (questionnaire etendu). Le SAQ-D s'applique aux formulaires carte custom avec donnees potentiellement stockees (audit complet + scan ASV) : a eviter pour les petites structures. Le PCI Level 1 (> 6M transactions/an) requiert un audit annuel par QSA certifie, mais Stripe, Adyen et Braintree absorbent nativement cette conformite.
+
+<p> SCA, Passkeys et Detection de fraude </p>
+La SCA (PSD2) impose deux facteurs d'authentification en Europe : possession (device), connaissance (PIN) ou inherent (biometrie). Implementee via 3DS2 pour les cartes, Face/Touch ID pour les wallets. Exemptions : < 30 EUR, recurrents, TRA < 500 EUR avec taux de fraude sous les seuils reglementaires.
+
+Les Passkeys (FIDO2/WebAuthn) remplacent les mots de passe par des cles cryptographiques liees au device, resistantes au phishing. 86% des violations de donnees web impliquent des mots de passe. Implementation : navigator.credentials.create/get sur web, AuthenticationServices sur iOS, Credential Manager sur Android 9+.
+
+La detection de fraude par IA analyse en temps reel : comportement utilisateur, device fingerprint, historique carte, velocite des transactions, correlation IP/geolocalisation. Stripe Radar utilise des regles personnalisables + ML. Adyen RevenueProtect score chaque transaction de 0 a 100. Kount (Equifax) est une solution tierce specialisee dans l'identite digitale.
+
+</p>
+<ul>
+<!--li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li-->
+</ul>
+</section>
+<section id="applications">
+<h2>Tendances et innovations 2025</h2>
+<p>Les paiements instantanes sont desormais obligatoires en Europe. Depuis octobre 2025, le reglement EU IPR impose a toutes les banques de la zone euro de traiter les virements SEPA Instant en moins de 10 secondes, 24h/24, au meme cout que les virements standard. Aux Etats-Unis, FedNow monte en adoption. Le Bresil (Pix, 150M transactions/jour) et l'Inde (UPI, 80% des paiements digitaux) montrent la voie.
+
+Les Payment Orchestration Platforms (Primer.io, Payrails, Spreedly) s'imposent comme couche d'abstraction entre l'application et les gateways. Elles permettent le routage intelligent, le retry automatique et la reconciliation unifiee. Resultat : integration d'un nouveau gateway en 3-4 semaines au lieu de 3-6 mois, et taux d'approbation ameliore de 25%.
+
+La biometrie s'etend au-dela du smartphone : reconnaissance palmaire (Amazon One), faciale en caisse (Smile to Pay), iris. L'authentification comportementale passive analyse en continu la facon de tenir le telephone ou de taper sans action consciente de l'utilisateur.
+
+Les paiements invisibles progressent : transactions sans action explicite de l'utilisateur (Uber Pay, Amazon Go, abonnements silencieux, IoT). 57% des consommateurs se disent interesses par le paiement via appareils domotiques. Techniquement : tokens permanents, regles d'autorisation pre-definies, APIs d'initiation en arriere-plan.
+
+L'IA generative transforme le checkout : recommandation de la methode de paiement optimale selon le profil client, routing predictif, assistant conversationnel pour les litiges, reconciliation automatique. Les paiements vocaux emergent comme nouvelle modalite.
+
+Les CBDC (Monnaies Numeriques de Banque Centrale) avancent : e-euro en pilote, digital pound au Royaume-Uni, eNaira au Nigeria. La clarification reglementaire (MiCA en Europe, cadre SEC/CFTC aux US) accelere l'adoption institutionnelle des cryptomonnaies. Les depots tokenises par les grandes banques ouvrent de nouvelles possibilites de paiements programmatiques.
+</p>
+<ul>
+<!--li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li-->
+</ul>
+</section>
+<section id="avantages">
+<h2>Specificites Afrique et Cote d'Ivoire</h2>
+<p>Les operateurs Mobile Money en CI
+Orange Money est l'operateur numero 1 en Cote d'Ivoire, integrable via l'API REST Orange Money Merchant. MTN Mobile Money (MoMo) couvre la CI et 17 pays africains via la MTN MoMo Open API. Wave gagne rapidement des parts de marche grace a ses frais tres bas (Senegal, CI, Burkina, Mali). Moov Flooz complete ces trois leaders sur CI, Togo et Benin. Orange Money et MTN MoMo representent ensemble plus de 80% des transactions en CI.
+
+<p>Les passerelles de paiement regionales </p>
+Ces solutions aggregent Mobile Money ET cartes bancaires en une seule API, evitant les integrations multiples. CinetPay est le leader en CI : il supporte Orange Money, MTN MoMo, Wave, Moov Flooz, VISA et Mastercard via une API REST simple avec SDKs PHP, Node et Python. Bizao couvre 15+ pays africains (Orange, MTN, Free Money, virements bancaires). Monetbil est specialise dans les abonnements recurrents. PayDunya propose un plugin WooCommerce disponible pour le Senegal, CI, Mali et Burkina. Kkiapay cible Benin, Togo et CI avec une API REST moderne et une documentation en francais.
+
+</p>
+<!--ul>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+</section>
+<section id="limites">
+<h2>Limites</h2>
+<ul>
+<li></li>
+<li></li>
+<li></li-->
+</ul>
+</section>
+<footer>
+<p>© 2026 - Moyen de paiement</p>
+            <p style="margin-top: 10px; opacity: 0.8;"></p>
+</footer>
+
+</body>
+</html>
